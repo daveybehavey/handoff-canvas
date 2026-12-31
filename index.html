@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Handoff Canvas</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="format.js"></script>
+<script defer src="app.js"></script>
+<header>
+  <strong><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#007060"/><path d="M6 10h15l-4-4M24 20H9l4 4" stroke="white" stroke-width="2.3" fill="none"/></svg> Handoff Canvas</strong>
+  <small>Local only · No autosave</small>
+</header>
+<main>
+  <div class="intro">
+    <div><h1>Brief your coding agent</h1>
+    <p>Define the work, set limits, and spell out how to verify it.</p></div>
+    <div class="actions"><button id="example">Load example</button><button id="clear">Clear</button></div>
+  </div>
+  <div class="columns">
+    <section aria-label="Task details" id="fields">
+      <label for="objective">Objective</label>
+      <textarea id="objective" rows="2" placeholder="What should change, and for whom?"></textarea>
+      <label for="context">Context</label>
+      <textarea id="context" rows="3" placeholder="Relevant files, current behavior, and decisions"></textarea>
+      <label for="boundaries">Boundaries</label>
+      <textarea id="boundaries" rows="2" placeholder="What must stay untouched?"></textarea>
+      <label for="checks">Acceptance checks</label>
+      <textarea id="checks" rows="3" placeholder="One observable pass condition per line"></textarea>
+      <label for="evidence">Evidence to return</label>
+      <textarea id="evidence" rows="2" placeholder="One deliverable per line, such as test results"></textarea>
+    </section>
+    <section class="panel" aria-label="Markdown preview">
+      <div class="bar"><strong><span aria-hidden="true">↓</span> handoff.md</strong><button id="copy">Copy Markdown</button></div>
+      <pre id="preview" tabindex="0" aria-label="Generated Markdown"></pre>
+      <div class="foot"><span id="count"></span><span role="status" id="status"></span></div>
+    </section>
+  </div>
+</main>
+</html>
